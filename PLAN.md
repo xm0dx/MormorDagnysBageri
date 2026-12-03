@@ -22,7 +22,7 @@ Mormor Dagnys bageri. Siktar på G.
 2. [x] Entiteter: PostalCode, Supplier, Ingredient
 3. [x] DbContext med fluent api, samma tabell- och kolumnnamn som i inlämning 1
 4. [x] Generiskt repository
-5. [ ] Första migreringen och databasen mormordagnysdb på Neon
+5. [x] Första migreringen och databasen mormordagnysdb på Neon
 6. [ ] Testdata i json som läses in vid start
 7. [ ] Vy: lista leverantörer
 8. [ ] Vy: lista råvaror med leverantör
