@@ -1,0 +1,39 @@
+# Plan för inlämning 3
+
+Avalonia-app mot PostgreSQL (Neon) som fortsätter på databasen från inlämning 1,
+Mormor Dagnys bageri. Siktar på G.
+
+## Krav från uppgiften
+
+- [ ] Lista leverantörer
+- [ ] Lista råvaror med vilken leverantör som används
+- [ ] Lägga till ny leverantör
+- [ ] Lägga till ny råvara med leverantör
+- [ ] Uppdatera pris på en råvara
+- [ ] Uppdatera leverantör på en råvara
+- [ ] Ta bort leverantör, råvarans leverantör blir NULL
+- [ ] Repository-mönstret
+- [ ] Bara DTO:er i vyerna, inga entiteter
+- [ ] Clean code
+
+## Steg
+
+1. [x] Lösning med tre projekt: Core (entiteter, gränssnitt), Infrastructure (EF Core, repositories), Client (Avalonia)
+2. [ ] Entiteter: PostalCode, Supplier, Ingredient
+3. [ ] DbContext med fluent api, samma tabell- och kolumnnamn som i inlämning 1
+4. [ ] Generiskt repository
+5. [ ] Första migreringen och databasen mormordagnysdb på Neon
+6. [ ] Testdata i json som läses in vid start
+7. [ ] Vy: lista leverantörer
+8. [ ] Vy: lista råvaror med leverantör
+9. [ ] Formulär: ny leverantör
+10. [ ] Formulär: ny råvara
+11. [ ] Formulär: uppdatera råvara (pris och leverantör)
+12. [ ] Ta bort leverantör
+13. [ ] README och städning
+
+## Ändring mot inlämning 1
+
+`ingredients.supplier_id` får vara NULL och har `ON DELETE SET NULL`,
+annars går det inte att ta bort en leverantör som har råvaror.
+Tabellerna för produkter, recept och inköp behövs inte i appen och tas med senare om tid finns.
