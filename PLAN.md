@@ -20,7 +20,7 @@ Mormor Dagnys bageri. Siktar på G.
 
 1. [x] Lösning med tre projekt: Core (entiteter, gränssnitt), Infrastructure (EF Core, repositories), Client (Avalonia)
 2. [x] Entiteter: PostalCode, Supplier, Ingredient
-3. [ ] DbContext med fluent api, samma tabell- och kolumnnamn som i inlämning 1
+3. [x] DbContext med fluent api, samma tabell- och kolumnnamn som i inlämning 1
 4. [ ] Generiskt repository
 5. [ ] Första migreringen och databasen mormordagnysdb på Neon
 6. [ ] Testdata i json som läses in vid start
