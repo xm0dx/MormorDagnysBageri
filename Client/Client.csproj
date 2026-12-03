@@ -8,7 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Include="Assets\**\*" />
+    <AvaloniaXaml Remove="Assets/Resources/AppResources.axaml" />
+    <AvaloniaXaml Remove="Assets/Resources/ColorsResources.axaml" />
+    <AvaloniaXaml Remove="Assets/Styles/ButtonStyles.axaml" />
+    <AvaloniaXaml Remove="Assets/Styles/LabelStyles.axaml" />
+    <AvaloniaXaml Remove="Assets/Styles/MenuButtonStyles.axaml" />
+    <AvaloniaXaml Remove="Assets/Styles/TextBoxStyles.axaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -27,6 +33,7 @@
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+    <PackageReference Include="Optris.LoadingIndicators.Avalonia" Version="12.0.4" />
   </ItemGroup>
 
   <ItemGroup>
