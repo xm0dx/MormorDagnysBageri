@@ -1,0 +1,29 @@
+using System;
+using Client.Enums;
+using Client.Factories;
+using Client.ViewModels;
+using Core.Interfaces;
+using Infrastructure.Repositories;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Client.Helpers;
+
+public static class ServiceCollectionExtensions
+{
+    public static void AddServices(this IServiceCollection collection)
+    {
+        collection.AddSingleton<MainWindowViewModel>();
+        collection.AddSingleton<PageViewFactory>();
+        collection.AddTransient<HomeViewModel>();
+
+        // en registrering som täcker alla entiteter
+        collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
+        // fabriken som skapar rätt viewmodel för varje sida
+        collection.AddSingleton<Func<PageViewsEnum, ViewModelBase>>(c => name => name switch
+        {
+            PageViewsEnum.Home => c.GetRequiredService<HomeViewModel>(),
+            _ => throw new InvalidOperationException()
+        });
+    }
+}
