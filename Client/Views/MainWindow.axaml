@@ -19,10 +19,7 @@
             <!-- menyn till vänster -->
             <Border Padding="10" Background="{DynamicResource PrimaryBackgroundGradient}">
                 <StackPanel Spacing="10">
-                    <StackPanel Orientation="Horizontal" Spacing="20">
-                        <Label Padding="0 6" FontSize="40" FontFamily="{DynamicResource IconFont}" Content="&#xe128;" Foreground="{DynamicResource ForegroundColor}" />
-                        <TextBlock VerticalAlignment="Center" Text="Mormor Dagnys" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
-                    </StackPanel>
+                    <TextBlock Margin="10 10 10 20" Text="Mormor Dagnys bageri" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
                     <Button Command="{Binding GoToHomeCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xe2c2;" />

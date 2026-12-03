@@ -18,6 +18,8 @@ Mormor Dagnys bageri. Siktar på G.
 
 ## Steg
 
+Utseendet (stilar, meny, startsida) är återanvänt från RunStore-övningen.
+
 1. [x] Lösning med tre projekt: Core (entiteter, gränssnitt), Infrastructure (EF Core, repositories), Client (Avalonia)
 2. [x] Entiteter: PostalCode, Supplier, Ingredient
 3. [x] DbContext med fluent api, samma tabell- och kolumnnamn som i inlämning 1
