@@ -6,7 +6,7 @@ Mormor Dagnys bageri. Siktar på G.
 ## Krav från uppgiften
 
 - [x] Lista leverantörer
-- [ ] Lista råvaror med vilken leverantör som används
+- [x] Lista råvaror med vilken leverantör som används
 - [ ] Lägga till ny leverantör
 - [ ] Lägga till ny råvara med leverantör
 - [ ] Uppdatera pris på en råvara
@@ -27,7 +27,7 @@ Utseendet (stilar, meny, startsida) är återanvänt från RunStore-övningen.
 5. [x] Första migreringen och databasen mormordagnysdb på Neon
 6. [x] Testdata i json som läses in vid start
 7. [x] Vy: lista leverantörer
-8. [ ] Vy: lista råvaror med leverantör
+8. [x] Vy: lista råvaror med leverantör
 9. [ ] Formulär: ny leverantör
 10. [ ] Formulär: ny råvara
 11. [ ] Formulär: uppdatera råvara (pris och leverantör)
