@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
+             x:Class="Client.Views.SuppliersView"
+             x:DataType="vm:SuppliersViewModel">
+  <Design.DataContext>
+    <vm:SuppliersViewModel></vm:SuppliersViewModel>
+  </Design.DataContext>
+
+  <StackPanel>
+    <TextBlock Classes="pageTitle" Text="{Binding PageTitle}"/>
+
+    <!-- rubrikrad -->
+    <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
+      <Grid ColumnDefinitions="200,160,130,240,170,80,*">
+        <Label Grid.Column="0" Content="Namn" />
+        <Label Grid.Column="1" Content="Kontaktperson" />
+        <Label Grid.Column="2" Content="Telefon" />
+        <Label Grid.Column="3" Content="E-post" />
+        <Label Grid.Column="4" Content="Adress" />
+        <Label Grid.Column="5" Content="Postnr" />
+        <Label Grid.Column="6" Content="Ort" />
+      </Grid>
+    </Border>
+
+    <!-- en rad per leverantör -->
+    <ItemsControl ItemsSource="{Binding Suppliers}" Margin="0 10 0 0">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Grid ColumnDefinitions="200,160,130,240,170,80,*">
+            <Label Grid.Column="0" Content="{Binding Name}" />
+            <Label Grid.Column="1" Content="{Binding ContactPerson}" />
+            <Label Grid.Column="2" Content="{Binding Phone}" />
+            <Label Grid.Column="3" Content="{Binding Email}" />
+            <Label Grid.Column="4" Content="{Binding Address}" />
+            <Label Grid.Column="5" Content="{Binding PostalCode}" />
+            <Label Grid.Column="6" Content="{Binding City}" />
+          </Grid>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>
