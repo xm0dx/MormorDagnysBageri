@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Kvarnen i Väst",
+        "contactPerson": "Anna Berg",
+        "phone": "031-1111111",
+        "email": "anna@kvarnen.se",
+        "addressLine": "Kvarnvägen 3",
+        "postalCodeId": 1
+    },
+    {
+        "name": "Mejeriet Borås",
+        "contactPerson": "Erik Lund",
+        "phone": "033-2222222",
+        "email": "erik@mejeriet.se",
+        "addressLine": "Mjölkgatan 12",
+        "postalCodeId": 2
+    },
+    {
+        "name": "Sockerbolaget",
+        "contactPerson": "Maria Holm",
+        "phone": "036-3333333",
+        "email": "maria@sockerbolaget.se",
+        "addressLine": "Söta vägen 7",
+        "postalCodeId": 3
+    }
+]

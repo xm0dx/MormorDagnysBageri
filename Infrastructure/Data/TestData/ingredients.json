@@ -1,0 +1,10 @@
+[
+    { "itemNumber": "R100", "name": "Vetemjöl",   "pricePerKg": 12.50,  "stock": 80, "minStock": 25, "supplierId": 1 },
+    { "itemNumber": "R101", "name": "Rågmjöl",    "pricePerKg": 14.00,  "stock": 15, "minStock": 20, "supplierId": 1 },
+    { "itemNumber": "R200", "name": "Smör",       "pricePerKg": 95.00,  "stock": 30, "minStock": 10, "supplierId": 2 },
+    { "itemNumber": "R201", "name": "Mjölk",      "pricePerKg": 11.00,  "stock": 40, "minStock": 20, "supplierId": 2 },
+    { "itemNumber": "R202", "name": "Ägg",        "pricePerKg": 48.00,  "stock": 12, "minStock": 10, "supplierId": 2 },
+    { "itemNumber": "R300", "name": "Strösocker", "pricePerKg": 18.00,  "stock": 50, "minStock": 15, "supplierId": 3 },
+    { "itemNumber": "R301", "name": "Kanel",      "pricePerKg": 210.00, "stock": 2,  "minStock": 1,  "supplierId": 3 },
+    { "itemNumber": "R302", "name": "Jäst",       "pricePerKg": 65.00,  "stock": 3,  "minStock": 5,  "supplierId": 3 }
+]
