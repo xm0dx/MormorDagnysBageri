@@ -22,6 +22,7 @@ public static class ServiceCollectionExtensions
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
         collection.AddScoped<ISupplierRepository, SupplierRepository>();
         collection.AddScoped<IIngredientRepository, IngredientRepository>();
+        collection.AddScoped<IPostalCodeRepository, PostalCodeRepository>();
 
         // fabriken som skapar rätt viewmodel för varje sida
         collection.AddSingleton<Func<PageViewsEnum, ViewModelBase>>(c => name => name switch
