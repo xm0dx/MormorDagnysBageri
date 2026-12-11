@@ -4,5 +4,6 @@ namespace Client.Enums;
 public enum PageViewsEnum
 {
     Home,
-    Suppliers
+    Suppliers,
+    Ingredients
 }

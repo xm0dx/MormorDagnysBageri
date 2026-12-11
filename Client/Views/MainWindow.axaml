@@ -32,6 +32,12 @@
                             <Label Content="Leverantörer" />
                         </StackPanel>
                     </Button>
+                    <Button Command="{Binding GoToIngredientsCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xe4e9;" />
+                            <Label Content="Råvaror" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
             <!-- sidan som är vald -->
