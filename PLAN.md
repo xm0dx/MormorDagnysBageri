@@ -5,7 +5,7 @@ Mormor Dagnys bageri. Siktar på G.
 
 ## Krav från uppgiften
 
-- [ ] Lista leverantörer
+- [x] Lista leverantörer
 - [ ] Lista råvaror med vilken leverantör som används
 - [ ] Lägga till ny leverantör
 - [ ] Lägga till ny råvara med leverantör
@@ -25,8 +25,8 @@ Utseendet (stilar, meny, startsida) är återanvänt från RunStore-övningen.
 3. [x] DbContext med fluent api, samma tabell- och kolumnnamn som i inlämning 1
 4. [x] Generiskt repository
 5. [x] Första migreringen och databasen mormordagnysdb på Neon
-6. [ ] Testdata i json som läses in vid start
-7. [ ] Vy: lista leverantörer
+6. [x] Testdata i json som läses in vid start
+7. [x] Vy: lista leverantörer
 8. [ ] Vy: lista råvaror med leverantör
 9. [ ] Formulär: ny leverantör
 10. [ ] Formulär: ny råvara
@@ -39,3 +39,9 @@ Utseendet (stilar, meny, startsida) är återanvänt från RunStore-övningen.
 `ingredients.supplier_id` får vara NULL och har `ON DELETE SET NULL`,
 annars går det inte att ta bort en leverantör som har råvaror.
 Tabellerna för produkter, recept och inköp behövs inte i appen och tas med senare om tid finns.
+
+## Repository
+
+Det generiska repositoryt räcker för att lägga till, ändra och ta bort.
+För listorna behövs include (orten på leverantören, leverantören på råvaran),
+så de har ett eget repository som ärver det generiska och lägger till en listmetod.
