@@ -17,6 +17,7 @@ public static class ServiceCollectionExtensions
         collection.AddTransient<HomeViewModel>();
         collection.AddTransient<SuppliersViewModel>();
         collection.AddTransient<IngredientsViewModel>();
+        collection.AddTransient<AddSupplierViewModel>();
 
         // en registrering som täcker alla entiteter
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
@@ -30,6 +31,7 @@ public static class ServiceCollectionExtensions
             PageViewsEnum.Home => c.GetRequiredService<HomeViewModel>(),
             PageViewsEnum.Suppliers => c.GetRequiredService<SuppliersViewModel>(),
             PageViewsEnum.Ingredients => c.GetRequiredService<IngredientsViewModel>(),
+            PageViewsEnum.AddSupplier => c.GetRequiredService<AddSupplierViewModel>(),
             _ => throw new InvalidOperationException()
         });
     }

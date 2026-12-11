@@ -5,5 +5,6 @@ public enum PageViewsEnum
 {
     Home,
     Suppliers,
-    Ingredients
+    Ingredients,
+    AddSupplier
 }
