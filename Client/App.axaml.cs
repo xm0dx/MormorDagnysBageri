@@ -48,6 +48,7 @@ public partial class App : Application
         try
         {
             context.Database.Migrate();
+            SeedData.AddData(context);
         }
         catch (Exception ex)
         {
