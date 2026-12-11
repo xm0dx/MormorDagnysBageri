@@ -26,6 +26,12 @@
                             <Label Content="Hem" />
                         </StackPanel>
                     </Button>
+                    <Button Command="{Binding GoToSuppliersCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xe4d6;" />
+                            <Label Content="Leverantörer" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
             <!-- sidan som är vald -->

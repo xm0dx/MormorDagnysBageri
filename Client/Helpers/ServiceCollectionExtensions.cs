@@ -15,6 +15,7 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<MainWindowViewModel>();
         collection.AddSingleton<PageViewFactory>();
         collection.AddTransient<HomeViewModel>();
+        collection.AddTransient<SuppliersViewModel>();
 
         // en registrering som täcker alla entiteter
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
@@ -24,6 +25,7 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<Func<PageViewsEnum, ViewModelBase>>(c => name => name switch
         {
             PageViewsEnum.Home => c.GetRequiredService<HomeViewModel>(),
+            PageViewsEnum.Suppliers => c.GetRequiredService<SuppliersViewModel>(),
             _ => throw new InvalidOperationException()
         });
     }
