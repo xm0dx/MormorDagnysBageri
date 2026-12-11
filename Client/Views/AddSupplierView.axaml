@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
+             x:Class="Client.Views.AddSupplierView"
+             x:DataType="vm:AddSupplierViewModel">
+  <Design.DataContext>
+    <vm:AddSupplierViewModel></vm:AddSupplierViewModel>
+  </Design.DataContext>
+
+  <StackPanel>
+    <TextBlock Classes="pageTitle" Text="{Binding PageTitle}" />
+
+    <Border HorizontalAlignment="Center" Padding="0 30">
+      <StackPanel>
+        <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="160,300" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+          <Label Classes="form" HorizontalAlignment="Right" Content="Namn" />
+          <Label Classes="form" Grid.Row="1" HorizontalAlignment="Right" Content="Kontaktperson" />
+          <Label Classes="form" Grid.Row="2" HorizontalAlignment="Right" Content="Telefon" />
+          <Label Classes="form" Grid.Row="3" HorizontalAlignment="Right" Content="E-post" />
+          <Label Classes="form" Grid.Row="4" HorizontalAlignment="Right" Content="Adress" />
+          <Label Classes="form" Grid.Row="5" HorizontalAlignment="Right" Content="Postnummer" />
+          <Label Classes="form" Grid.Row="6" HorizontalAlignment="Right" Content="Ort" />
+
+          <TextBox Grid.Column="1" Text="{Binding Name}" />
+          <TextBox Grid.Column="1" Grid.Row="1" Text="{Binding ContactPerson}" />
+          <TextBox Grid.Column="1" Grid.Row="2" Text="{Binding Phone}" />
+          <TextBox Grid.Column="1" Grid.Row="3" Text="{Binding Email}" />
+          <TextBox Grid.Column="1" Grid.Row="4" Text="{Binding AddressLine}" />
+          <TextBox Grid.Column="1" Grid.Row="5" Text="{Binding PostalCode}" />
+          <TextBox Grid.Column="1" Grid.Row="6" Text="{Binding City}" />
+        </Grid>
+
+        <!-- felmeddelande eller bekräftelse -->
+        <TextBlock Foreground="{DynamicResource Danger}" TextAlignment="Center" Margin="0 20 0 0" Text="{Binding Message}" />
+
+        <StackPanel Spacing="20" Margin="0 20 0 0" Orientation="Horizontal" HorizontalAlignment="Center">
+          <Button Classes="form" Command="{Binding SaveCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe248;" />
+              <Label Content="Spara" />
+            </StackPanel>
+          </Button>
+          <!-- tillbaka till listan, kommandot ligger i huvudfönstrets viewmodel -->
+          <Button Classes="form" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToSuppliersCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe08a;" />
+              <Label Content="Avbryt" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>
