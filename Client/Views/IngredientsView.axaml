@@ -13,6 +13,14 @@
   <StackPanel>
     <TextBlock Classes="pageTitle" Text="{Binding PageTitle}"/>
 
+    <!-- knappen går till formuläret, kommandot ligger i huvudfönstrets viewmodel -->
+    <Button Classes="form" Margin="0 20 0 0" HorizontalAlignment="Left"
+            Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToAddIngredientCommand}">
+      <StackPanel Orientation="Horizontal">
+        <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe145;" />
+        <Label Content="Ny råvara" />
+      </StackPanel>
+    </Button>
     <!-- rubrikrad -->
     <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
       <Grid ColumnDefinitions="110,200,120,100,100,*">

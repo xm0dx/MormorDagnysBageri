@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:dto="using:Client.DTOs"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
+             x:Class="Client.Views.AddIngredientView"
+             x:DataType="vm:AddIngredientViewModel">
+  <Design.DataContext>
+    <vm:AddIngredientViewModel></vm:AddIngredientViewModel>
+  </Design.DataContext>
+
+  <StackPanel>
+    <TextBlock Classes="pageTitle" Text="{Binding PageTitle}" />
+
+    <Border HorizontalAlignment="Center" Padding="0 30">
+      <StackPanel>
+        <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="160,300" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+          <Label Classes="form" Grid.Row="0" HorizontalAlignment="Right" Content="Artikelnummer" />
+          <TextBox Grid.Column="1" Grid.Row="0" MaxLength="15" Text="{Binding ItemNumber}" />
+          <Label Classes="form" Grid.Row="1" HorizontalAlignment="Right" Content="Namn" />
+          <TextBox Grid.Column="1" Grid.Row="1" MaxLength="80" Text="{Binding Name}" />
+          <Label Classes="form" Grid.Row="2" HorizontalAlignment="Right" Content="Pris/kg" />
+          <TextBox Grid.Column="1" Grid.Row="2" Text="{Binding PricePerKg}" />
+          <Label Classes="form" Grid.Row="3" HorizontalAlignment="Right" Content="Lager (kg)" />
+          <TextBox Grid.Column="1" Grid.Row="3" Text="{Binding Stock}" />
+          <Label Classes="form" Grid.Row="4" HorizontalAlignment="Right" Content="Minimilager (kg)" />
+          <TextBox Grid.Column="1" Grid.Row="4" Text="{Binding MinStock}" />
+          <Label Classes="form" Grid.Row="5" HorizontalAlignment="Right" Content="Leverantör" />
+          <ComboBox Grid.Column="1" Grid.Row="5" HorizontalAlignment="Stretch"
+                    ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier, Mode=TwoWay}"
+                    PlaceholderText="Välj leverantör">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="dto:SupplierChoiceDto">
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </Grid>
+
+        <!-- felmeddelande eller bekräftelse -->
+        <TextBlock Foreground="{DynamicResource Danger}" TextAlignment="Center" Margin="0 20 0 0" Text="{Binding Message}" />
+
+        <StackPanel Spacing="20" Margin="0 20 0 0" Orientation="Horizontal" HorizontalAlignment="Center">
+          <Button Classes="form" Command="{Binding SaveCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe248;" />
+              <Label Content="Spara" />
+            </StackPanel>
+          </Button>
+          <!-- tillbaka till listan, kommandot ligger i huvudfönstrets viewmodel -->
+          <Button Classes="form" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToIngredientsCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe08a;" />
+              <Label Content="Avbryt" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>
