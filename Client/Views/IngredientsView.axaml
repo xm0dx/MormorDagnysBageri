@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:dto="using:Client.DTOs"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -23,7 +24,7 @@
     </Button>
     <!-- rubrikrad -->
     <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
-      <Grid ColumnDefinitions="110,200,120,100,100,*">
+      <Grid ColumnDefinitions="110,200,120,100,100,200,*">
         <Label Grid.Column="0" Content="Artikelnr" />
         <Label Grid.Column="1" Content="Namn" />
         <Label Grid.Column="2" Content="Pris/kg" />
@@ -37,16 +38,48 @@
     <ItemsControl ItemsSource="{Binding Ingredients}" Margin="0 10 0 0">
       <ItemsControl.ItemTemplate>
         <DataTemplate>
-          <Grid ColumnDefinitions="110,200,120,100,100,*">
+          <Grid ColumnDefinitions="110,200,120,100,100,200,*">
             <Label Grid.Column="0" Content="{Binding ItemNumber}" />
             <Label Grid.Column="1" Content="{Binding Name}" />
             <Label Grid.Column="2" Content="{Binding PricePerKg}" />
             <Label Grid.Column="3" Content="{Binding Stock}" />
             <Label Grid.Column="4" Content="{Binding MinStock}" />
             <Label Grid.Column="5" Content="{Binding SupplierName}" />
+            <!-- kommandot ligger i sidans viewmodel, raden skickas med som parameter -->
+            <Button Grid.Column="6" Classes="form" Content="Ändra"
+                    Command="{Binding $parent[ItemsControl].((vm:IngredientsViewModel)DataContext).StartEditCommand}"
+                    CommandParameter="{Binding}" />
           </Grid>
         </DataTemplate>
       </ItemsControl.ItemTemplate>
     </ItemsControl>
+
+    <!-- rutan för att ändra pris och leverantör, syns bara när en råvara är vald -->
+    <Border IsVisible="{Binding IsEditing}" BorderBrush="White" BorderThickness="0 1 0 0" Padding="0 20" Margin="0 20 0 0">
+      <StackPanel Spacing="10">
+        <TextBlock Text="{Binding SelectedIngredient.Name, StringFormat='Ändra {0}'}" FontSize="18" />
+        <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="160,300" RowDefinitions="Auto,Auto">
+          <Label Classes="form" Grid.Row="0" HorizontalAlignment="Right" Content="Pris/kg" />
+          <TextBox Grid.Column="1" Grid.Row="0" Text="{Binding NewPrice}" />
+          <Label Classes="form" Grid.Row="1" HorizontalAlignment="Right" Content="Leverantör" />
+          <ComboBox Grid.Column="1" Grid.Row="1" HorizontalAlignment="Stretch"
+                    ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier, Mode=TwoWay}"
+                    PlaceholderText="Välj leverantör">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="dto:SupplierChoiceDto">
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </Grid>
+        <StackPanel Spacing="20" Orientation="Horizontal">
+          <Button Classes="form" Content="Spara" Command="{Binding SaveEditCommand}" />
+          <Button Classes="form" Content="Avbryt" Command="{Binding CancelEditCommand}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- felmeddelande eller bekräftelse -->
+    <TextBlock Foreground="{DynamicResource Danger}" Margin="0 10 0 0" Text="{Binding Message}" />
   </StackPanel>
 </UserControl>

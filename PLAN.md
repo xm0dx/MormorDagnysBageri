@@ -9,8 +9,8 @@ Mormor Dagnys bageri. Siktar på G.
 - [x] Lista råvaror med vilken leverantör som används
 - [x] Lägga till ny leverantör
 - [x] Lägga till ny råvara med leverantör
-- [ ] Uppdatera pris på en råvara
-- [ ] Uppdatera leverantör på en råvara
+- [x] Uppdatera pris på en råvara
+- [x] Uppdatera leverantör på en råvara
 - [ ] Ta bort leverantör, råvarans leverantör blir NULL
 - [ ] Repository-mönstret
 - [ ] Bara DTO:er i vyerna, inga entiteter
@@ -30,7 +30,7 @@ Utseendet (stilar, meny, startsida) är återanvänt från RunStore-övningen.
 8. [x] Vy: lista råvaror med leverantör
 9. [x] Formulär: ny leverantör
 10. [x] Formulär: ny råvara
-11. [ ] Formulär: uppdatera råvara (pris och leverantör)
+11. [x] Formulär: uppdatera råvara (pris och leverantör), ändras direkt i listan
 12. [ ] Ta bort leverantör
 13. [ ] README och städning
 

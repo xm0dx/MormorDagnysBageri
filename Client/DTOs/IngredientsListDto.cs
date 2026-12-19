@@ -9,5 +9,6 @@ public class IngredientsListDto
     public double PricePerKg { get; set; }
     public double Stock { get; set; }
     public double MinStock { get; set; }
+    public int? SupplierId { get; set; }
     public required string SupplierName { get; set; }
 }
