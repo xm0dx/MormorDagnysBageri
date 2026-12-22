@@ -14,6 +14,7 @@ namespace Client.ViewModels;
 public partial class AddIngredientViewModel : ViewModelBase
 {
     private readonly IIngredientRepository? _ingredients;
+    private readonly ISupplierRepository? _suppliers;
 
     [ObservableProperty]
     public partial string ItemNumber { get; set; } = string.Empty;
@@ -47,14 +48,20 @@ public partial class AddIngredientViewModel : ViewModelBase
     public AddIngredientViewModel(IIngredientRepository ingredients, ISupplierRepository suppliers) : this()
     {
         _ingredients = ingredients;
-        _ = LoadSuppliers(suppliers);
+        _suppliers = suppliers;
+        Init();
     }
 
-    private async Task LoadSuppliers(ISupplierRepository repository)
+    private async void Init()
+    {
+        await LoadSuppliers();
+    }
+
+    private async Task LoadSuppliers()
     {
         try
         {
-            var suppliers = await repository.ListAllAsync();
+            var suppliers = await _suppliers!.ListAllAsync();
             Suppliers = suppliers.OrderBy(s => s.Name)
                 .Select(s => new SupplierChoiceDto(s.Id, s.Name)).ToList();
 
@@ -67,11 +74,11 @@ public partial class AddIngredientViewModel : ViewModelBase
         }
     }
 
-    // tillåt både komma och punkt som decimaltecken
+    // tillåt både komma och punkt som decimaltecken, talet får inte vara negativt
     private static bool TryReadNumber(string text, out double value)
     {
-        return double.TryParse(text.Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint,
-            CultureInfo.InvariantCulture, out value) && double.IsFinite(value) && value >= 0;
+        var ok = double.TryParse(text.Trim().Replace(',', '.'), CultureInfo.InvariantCulture, out value);
+        return ok && value >= 0;
     }
 
     [RelayCommand]
@@ -105,7 +112,11 @@ public partial class AddIngredientViewModel : ViewModelBase
             _ingredients!.Add(ingredient);
             if (await _ingredients.SaveAllAsync())
             {
-                ItemNumber = Name = PricePerKg = Stock = MinStock = string.Empty;
+                ItemNumber = string.Empty;
+                Name = string.Empty;
+                PricePerKg = string.Empty;
+                Stock = string.Empty;
+                MinStock = string.Empty;
                 SelectedSupplier = null;
                 Message = "Råvaran är sparad.";
                 return;

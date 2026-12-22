@@ -67,11 +67,14 @@ public partial class AddSupplierViewModel : ViewModelBase
             // finns postnumret redan återanvänder vi det, annars skapas ett nytt
             var postalCode = await _postalCodeRepo!.FindByCodeAsync(PostalCode.Trim());
 
-            postalCode ??= new PostalCode
+            if (postalCode is null)
             {
-                Code = PostalCode.Trim(),
-                City = City.Trim()
-            };
+                postalCode = new PostalCode
+                {
+                    Code = PostalCode.Trim(),
+                    City = City.Trim()
+                };
+            }
 
             Supplier supplier = new()
             {

@@ -136,8 +136,7 @@ public partial class IngredientsViewModel : ViewModelBase
         }
 
         // tillåt både komma och punkt som decimaltecken
-        if (!double.TryParse(NewPrice.Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint,
-                CultureInfo.InvariantCulture, out var price) || price < 0)
+        if (!double.TryParse(NewPrice.Trim().Replace(',', '.'), CultureInfo.InvariantCulture, out var price) || price < 0)
         {
             Message = "Priset måste vara ett tal från 0 och uppåt.";
             return;
