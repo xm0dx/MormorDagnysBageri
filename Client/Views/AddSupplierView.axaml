@@ -24,13 +24,13 @@
           <Label Classes="form" Grid.Row="5" HorizontalAlignment="Right" Content="Postnummer" />
           <Label Classes="form" Grid.Row="6" HorizontalAlignment="Right" Content="Ort" />
 
-          <TextBox Grid.Column="1" Text="{Binding Name}" />
-          <TextBox Grid.Column="1" Grid.Row="1" Text="{Binding ContactPerson}" />
-          <TextBox Grid.Column="1" Grid.Row="2" Text="{Binding Phone}" />
-          <TextBox Grid.Column="1" Grid.Row="3" Text="{Binding Email}" />
-          <TextBox Grid.Column="1" Grid.Row="4" Text="{Binding AddressLine}" />
-          <TextBox Grid.Column="1" Grid.Row="5" Text="{Binding PostalCode}" />
-          <TextBox Grid.Column="1" Grid.Row="6" Text="{Binding City}" />
+          <TextBox Grid.Column="1" MaxLength="80" Text="{Binding Name}" />
+          <TextBox Grid.Column="1" Grid.Row="1" MaxLength="60" Text="{Binding ContactPerson}" />
+          <TextBox Grid.Column="1" Grid.Row="2" MaxLength="15" Text="{Binding Phone}" />
+          <TextBox Grid.Column="1" Grid.Row="3" MaxLength="128" Text="{Binding Email}" />
+          <TextBox Grid.Column="1" Grid.Row="4" MaxLength="60" Text="{Binding AddressLine}" />
+          <TextBox Grid.Column="1" Grid.Row="5" MaxLength="5" Text="{Binding PostalCode}" />
+          <TextBox Grid.Column="1" Grid.Row="6" MaxLength="40" Text="{Binding City}" />
         </Grid>
 
         <!-- felmeddelande eller bekräftelse -->
