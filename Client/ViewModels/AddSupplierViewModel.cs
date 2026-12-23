@@ -62,6 +62,8 @@ public partial class AddSupplierViewModel : ViewModelBase
             return;
         }
 
+        Supplier? supplier = null;
+
         try
         {
             // finns postnumret redan återanvänder vi det, annars skapas ett nytt
@@ -76,7 +78,7 @@ public partial class AddSupplierViewModel : ViewModelBase
                 };
             }
 
-            Supplier supplier = new()
+            supplier = new Supplier
             {
                 Name = Name.Trim(),
                 ContactPerson = ContactPerson.Trim(),
@@ -101,6 +103,16 @@ public partial class AddSupplierViewModel : ViewModelBase
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
+
+            // ta bort det osparade så att vi kan försöka igen
+            if (supplier is not null)
+            {
+                _supplierRepo!.Delete(supplier);
+
+                // id 0 = postnumret är nytt och inte heller sparat
+                if (supplier.PostalCode.Id == 0) _postalCodeRepo!.Delete(supplier.PostalCode);
+            }
+
             Message = "Det gick inte att spara, finns namnet eller e-posten redan?";
         }
     }
