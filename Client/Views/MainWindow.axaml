@@ -34,14 +34,16 @@
                     </Button>
                     <Button Command="{Binding GoToIngredientsCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xe4e9;" />
+                            <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xe390;" />
                             <Label Content="Råvaror" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
             </Border>
             <!-- sidan som är vald -->
-            <UserControl Grid.Column="1" Padding="20" Content="{Binding CurrentView}" />
+            <ScrollViewer Grid.Column="1">
+                <UserControl Padding="20" Content="{Binding CurrentView}" />
+            </ScrollViewer>
         </Grid>
         <Panel Background="Black" Opacity="0.5" IsVisible="{Binding IsBusy}">
             <li:LoadingIndicator IsActive="{Binding IsBusy}" Width="300" Mode="Ring" SpeedRatio="1.2" />
