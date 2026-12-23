@@ -11,6 +11,13 @@
     <vm:IngredientsViewModel></vm:IngredientsViewModel>
   </Design.DataContext>
 
+  <!-- mindre text i listan så att alla kolumner får plats -->
+  <UserControl.Styles>
+    <Style Selector="Grid.list Label">
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+  </UserControl.Styles>
+
   <StackPanel>
     <TextBlock Classes="pageTitle" Text="{Binding PageTitle}"/>
 
@@ -18,44 +25,13 @@
     <Button Classes="form" Margin="0 20 0 0" HorizontalAlignment="Left"
             Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToAddIngredientCommand}">
       <StackPanel Orientation="Horizontal">
-        <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe145;" />
+        <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe3d4;" />
         <Label Content="Ny råvara" />
       </StackPanel>
     </Button>
-    <!-- rubrikrad -->
-    <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
-      <Grid ColumnDefinitions="110,200,120,100,100,200,*">
-        <Label Grid.Column="0" Content="Artikelnr" />
-        <Label Grid.Column="1" Content="Namn" />
-        <Label Grid.Column="2" Content="Pris/kg" />
-        <Label Grid.Column="3" Content="Lager" />
-        <Label Grid.Column="4" Content="Min" />
-        <Label Grid.Column="5" Content="Leverantör" />
-      </Grid>
-    </Border>
-
-    <!-- en rad per råvara -->
-    <ItemsControl ItemsSource="{Binding Ingredients}" Margin="0 10 0 0">
-      <ItemsControl.ItemTemplate>
-        <DataTemplate>
-          <Grid ColumnDefinitions="110,200,120,100,100,200,*">
-            <Label Grid.Column="0" Content="{Binding ItemNumber}" />
-            <Label Grid.Column="1" Content="{Binding Name}" />
-            <Label Grid.Column="2" Content="{Binding PricePerKg}" />
-            <Label Grid.Column="3" Content="{Binding Stock}" />
-            <Label Grid.Column="4" Content="{Binding MinStock}" />
-            <Label Grid.Column="5" Content="{Binding SupplierName}" />
-            <!-- kommandot ligger i sidans viewmodel, raden skickas med som parameter -->
-            <Button Grid.Column="6" Classes="form" Content="Ändra"
-                    Command="{Binding $parent[ItemsControl].((vm:IngredientsViewModel)DataContext).StartEditCommand}"
-                    CommandParameter="{Binding}" />
-          </Grid>
-        </DataTemplate>
-      </ItemsControl.ItemTemplate>
-    </ItemsControl>
 
     <!-- rutan för att ändra pris och leverantör, syns bara när en råvara är vald -->
-    <Border IsVisible="{Binding IsEditing}" BorderBrush="White" BorderThickness="0 1 0 0" Padding="0 20" Margin="0 20 0 0">
+    <Border IsVisible="{Binding IsEditing}" BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 20" Margin="0 20 0 0">
       <StackPanel Spacing="10">
         <TextBlock Text="{Binding SelectedIngredient.Name, StringFormat='Ändra {0}'}" FontSize="18" />
         <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="160,300" RowDefinitions="Auto,Auto">
@@ -81,5 +57,37 @@
 
     <!-- felmeddelande eller bekräftelse -->
     <TextBlock Foreground="{DynamicResource Danger}" Margin="0 10 0 0" Text="{Binding Message}" />
+
+    <!-- rubrikrad -->
+    <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
+      <Grid Classes="list" ColumnDefinitions="110,200,120,100,100,200,*">
+        <Label Grid.Column="0" Content="Artikelnr" />
+        <Label Grid.Column="1" Content="Namn" />
+        <Label Grid.Column="2" Content="Pris/kg" />
+        <Label Grid.Column="3" Content="Lager" />
+        <Label Grid.Column="4" Content="Min" />
+        <Label Grid.Column="5" Content="Leverantör" />
+      </Grid>
+    </Border>
+
+    <!-- en rad per råvara -->
+    <ItemsControl ItemsSource="{Binding Ingredients}" Margin="0 10 0 0">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Grid Classes="list" ColumnDefinitions="110,200,120,100,100,200,*">
+            <Label Grid.Column="0" Content="{Binding ItemNumber}" />
+            <Label Grid.Column="1" Content="{Binding Name}" />
+            <Label Grid.Column="2" Content="{Binding PricePerKg}" />
+            <Label Grid.Column="3" Content="{Binding Stock}" />
+            <Label Grid.Column="4" Content="{Binding MinStock}" />
+            <Label Grid.Column="5" Content="{Binding SupplierName}" />
+            <!-- kommandot ligger i sidans viewmodel, raden skickas med som parameter -->
+            <Button Grid.Column="6" Classes="form" Content="Ändra" MinWidth="90" FontSize="14" Padding="10 5" Margin="0 2"
+                    Command="{Binding $parent[ItemsControl].((vm:IngredientsViewModel)DataContext).StartEditCommand}"
+                    CommandParameter="{Binding}" />
+          </Grid>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
   </StackPanel>
 </UserControl>
